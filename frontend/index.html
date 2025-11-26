@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Code Review Assistant</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="upload.js" defer></script>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Code Review Assistant</h1>
+
+        <div class="upload-card">
+            <label class="file-label">
+                Choose source file
+                <input type="file" id="fileInput" />
+            </label>
+
+            <label class="lang-label">
+                Language (optional)
+                <input type="text" id="languageInput" placeholder="e.g., python, cpp" />
+            </label>
+
+            <button id="uploadBtn">Upload & Review</button>
+        </div>
+
+        <div id="loading" class="loading hidden">
+            Reviewing… Please wait.
+        </div>
+
+        <div id="resultCard" class="result-card hidden">
+            <h2>Review result</h2>
+
+            <div id="rawOutput" class="json-box"></div>
+
+            <h3>Parsed JSON</h3>
+            <div id="parsedOutput" class="json-box"></div>
+
+            <h3>Formatted Review</h3>
+            <div id="reviewBox" class="result-formatted"></div>
+
+            <div id="endpointInfo" class="endpoint-info"></div>
+        </div>
+    </div>
+</body>
+</html>
