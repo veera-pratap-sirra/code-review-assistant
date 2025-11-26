@@ -1,24 +1,36 @@
-Code Review Assistant
+🚀 Code Review Assistant
 
-A LLM-powered code review system built using FastAPI, Groq Llama 3.1, and a lightweight HTML/JS frontend.
+AI-powered automated code review tool built with FastAPI, Groq Llama 3.1, and a clean HTML/JS frontend.
 
-🚀 Overview
+Upload a source file → Backend analyzes the code using an LLM → You get:
 
-Upload a source code file → backend sends it to LLM → returns:
+A summary
 
-Summary
+Detailed issues (style, readability, performance, architecture, bugs)
 
-Issues (style, readability, performance, architecture)
-
-Suggestions
+Suggested improvements
 
 Score breakdown
 
-Formatted human-readable review
+Clean formatted review UI
 
-All displayed neatly in the frontend UI.
+⭐ Features
 
-🛠 Tech Stack
+Upload any source code file (Python, C++, Java, etc.)
+
+Automatic LLM-based code review
+
+Extracted structured JSON
+
+Clean formatted UI output
+
+Error handling for invalid files
+
+Fast & lightweight – no frameworks in frontend
+
+Uses Groq (llama-3.1-8b-instant) for speed
+
+🛠️ Tech Stack
 Backend
 
 FastAPI
@@ -37,7 +49,7 @@ Frontend
 
 HTML
 
-JavaScript (Fetch API)
+Vanilla JavaScript (Fetch API)
 
 CSS
 
@@ -58,26 +70,26 @@ CodeReviewer/
 ├── README.md
 └── .venv/
 
-⚙️ Installation & Running (Backend)
-1. Create virtual environment
+⚙️ Backend Installation & Run Guide
+1. Create a virtual environment
 python -m venv .venv
 
 2. Activate it
 
-PowerShell:
+Windows (PowerShell):
 
 .\.venv\Scripts\activate
 
 3. Install dependencies
 pip install fastapi uvicorn groq python-dotenv
 
-4. Add your Groq API key
+4. Add Groq API Key
 
-Create .env in project root:
+Create a .env file in the project root:
 
 GROQ_API_KEY=your_groq_api_key_here
 
-5. Start backend
+5. Run the backend
 python -m uvicorn backend.main:app --reload --port 8000
 
 
@@ -87,29 +99,29 @@ http://127.0.0.1:8000
 Health check:
 http://127.0.0.1:8000/health
 
-🖥️ Running the Frontend
+🖥️ Frontend Usage
 
-Inside frontend/:
+Run a simple local server:
 
+cd frontend
 python -m http.server 5500
 
 
-Open browser:
+Open in browser:
 
-http://127.0.0.1:5500
+👉 http://127.0.0.1:5500
 
-📡 API Endpoint
-POST /review
+Upload your code file → see results instantly.
 
-Form-data:
-
+📡 API Endpoint (POST /review)
+Form-data fields
 Key	Type	Description
-file	File	Source file to analyze
-language	Optional text	e.g., python, cpp
-Sample response
+file	File	Source code file
+language	Optional text	e.g., python, cpp, java
+Sample Response
 {
   "filename": "example.cpp",
-  "raw_review": "...raw LLM output...",
+  "raw_review": "...",
   "parsed_review": {
     "summary": "",
     "issues": [],
@@ -118,23 +130,15 @@ Sample response
   }
 }
 
-✨ Features
+✨ Future Improvements
 
-✔ Upload any source code file
-✔ LLM-based code review
-✔ Structured JSON output
-✔ Beautiful formatted review
-✔ Works offline except LLM call
-✔ Full error handling
+Multi-file project support
 
-📦 Future Improvements
+Syntax highlighting in UI
 
-Multi-file review
+Automatic patch suggestions
 
-Syntax highlighting
+Export reviews as PDF
 
-AI-powered auto-fixes
-
-Export to PDF
-
+Dark mode
 Dark mode UI
